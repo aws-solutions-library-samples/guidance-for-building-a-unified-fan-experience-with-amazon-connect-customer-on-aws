@@ -1,0 +1,5 @@
+app_user_id,first_name,last_name,login_email,phone_number,birthday,postcode
+A-9001,Riley,Brennan,riley.b77@example.net,+1 950 555 0110,03 Apr 1988,9101
+A-9002,Jordan,Vale,jv.app@example.net,,14 Nov 1975,9103
+A-9003,Priya,Raman,priya.raman@example.com,,22 Jul 1992,9101
+A-9004,Morgan,Ellis,morgan.ellis@example.com,(955) 555.0166,,9106

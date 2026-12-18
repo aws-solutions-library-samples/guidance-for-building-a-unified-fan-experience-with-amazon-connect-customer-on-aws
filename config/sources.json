@@ -1,0 +1,115 @@
+{
+  "description": "Where each source system's data lands in the raw zone, and how Transform standardises it into the data contract. mode is snapshot (each batch holds everything the system knows; the default) or delta (only changed rows, with an optional deletions feed of record IDs it no longer holds). One entry per source system; it applies to every sport pack, so the source for cricket ticketing is cricket-ticketing. Columns map contract name -> the source's own name. Contributors: Mike Garbuz, Lindy Anderson.",
+  "rawPrefix": "raw",
+  "systems": {
+    "ticketing": {
+      "landing": "upload",
+      "mode": "snapshot",
+      "about": "A ticketing platform's nightly CSV export, uploaded to S3 by the vendor or by AWS Transfer Family. Each feed's files go in raw/<source>/<batch>/<feed>/, then an empty _READY file.",
+      "recordIdPrefix": "TIC-",
+      "feeds": {
+        "customers": {
+          "kind": "identity",
+          "columns": {
+            "record_id": "AccountId", "first_name": "FirstName", "last_name": "LastName", "email": "EmailAddress",
+            "phone": "Mobile", "date_of_birth": "DOB", "postcode": "PostCode", "club": "HomeTeam",
+            "games_this_season": "GamesThisSeason", "last_attended": "LastScanDate"
+          }
+        },
+        "consents": {
+          "kind": "preferences",
+          "columns": { "record_id": "AccountId", "channel": "Channel", "purpose": "Purpose", "state": "OptIn", "updated_at": "UpdatedAt" },
+          "values": { "state": { "TRUE": "opted_in", "FALSE": "opted_out" } },
+          "formats": { "updated_at": "%d/%m/%Y %H:%M:%S" }
+        },
+        "scans": {
+          "kind": "interactions",
+          "columns": { "record_id": "AccountId", "item_id": "EventCode", "event_type": "ScanType", "timestamp": "ScannedAt" },
+          "values": { "event_type": { "VIEWED": "view", "BOUGHT": "purchase", "SCANNED": "attend" } },
+          "formats": { "timestamp": "%d/%m/%Y %H:%M:%S" }
+        }
+      }
+    },
+    "membership": {
+      "landing": "appflow",
+      "about": "A membership CRM with an API, read by an Amazon AppFlow flow per object. The sample's flows read the S3 connector as a stand-in; swap sourceFlowConfig for your connector (HubSpot, Dynamics 365, Marketo and others).",
+      "recordIdPrefix": "MEM-",
+      "feeds": {
+        "members": {
+          "kind": "identity",
+          "columns": {
+            "record_id": "member_no", "first_name": "first", "last_name": "last", "email": "email_address", "phone": "phone",
+            "date_of_birth": "dob", "postcode": "postcode", "club": "club_code", "membership_status": "status",
+            "membership_tier": "tier", "member_since": "joined", "juniors": "juniors"
+          }
+        },
+        "consents": {
+          "kind": "preferences",
+          "columns": { "record_id": "member_no", "channel": "channel", "purpose": "purpose", "state": "consent", "updated_at": "changed_at" },
+          "values": { "state": { "Y": "opted_in", "N": "opted_out" } }
+        },
+        "activity": {
+          "kind": "interactions",
+          "columns": { "record_id": "member_no", "item_id": "item", "event_type": "action", "timestamp": "at" }
+        }
+      }
+    },
+    "retail": {
+      "landing": "upload",
+      "about": "An ecommerce or point-of-sale export as CSV, uploaded the same way as ticketing.",
+      "recordIdPrefix": "RET-",
+      "feeds": {
+        "customers": {
+          "kind": "identity",
+          "columns": {
+            "record_id": "customer_id", "first_name": "first_name", "last_name": "last_name", "email": "email", "phone": "phone",
+            "date_of_birth": "birth_date", "postcode": "zip", "club": "favourite_team", "lifetime_spend": "total_spent"
+          }
+        },
+        "consents": {
+          "kind": "preferences",
+          "columns": { "record_id": "customer_id", "channel": "channel", "purpose": "purpose", "state": "accepts", "updated_at": "updated" },
+          "values": { "state": { "yes": "opted_in", "no": "opted_out" } }
+        },
+        "orders": {
+          "kind": "interactions",
+          "columns": { "record_id": "customer_id", "item_id": "sku", "event_type": "kind", "timestamp": "created_at" }
+        }
+      }
+    },
+    "app": {
+      "landing": "stream",
+      "about": "The club app streams events to Amazon Data Firehose with PutRecordBatch; Firehose writes them to S3 as JSON Lines, one folder per day. A daily schedule closes yesterday's folder and runs Transform.",
+      "recordIdPrefix": "APP-",
+      "feeds": {
+        "events": {
+          "typeField": "type",
+          "types": {
+            "user": {
+              "kind": "identity",
+              "columns": {
+                "record_id": "user_id", "first_name": "given_name", "last_name": "family_name", "email": "login",
+                "phone": "phone", "date_of_birth": "birthday", "postcode": "postcode", "club": "team",
+                "juniors": "juniors", "app_user": "active"
+              }
+            },
+            "consent": {
+              "kind": "preferences",
+              "columns": { "record_id": "user_id", "channel": "channel", "purpose": "purpose", "state": "granted", "updated_at": "ts" },
+              "values": { "state": { "true": "opted_in", "false": "opted_out" } }
+            },
+            "device": {
+              "kind": "devices",
+              "columns": { "device_id": "device_id", "record_id": "user_id", "platform": "os", "token": "push_token", "is_demo_device": "test_device" },
+              "values": { "platform": { "ios": "APNS", "ios-sandbox": "APNS_SANDBOX", "android": "GCM" } }
+            },
+            "interaction": {
+              "kind": "interactions",
+              "columns": { "record_id": "user_id", "item_id": "item_id", "event_type": "action", "timestamp": "ts" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

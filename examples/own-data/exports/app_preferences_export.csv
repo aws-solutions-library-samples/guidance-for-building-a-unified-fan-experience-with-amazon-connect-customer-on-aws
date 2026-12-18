@@ -1,0 +1,4 @@
+app_user_id,channel,purpose,consent,changed_at
+A-9001,push,marketing,Y,2026-05-05T19:00:00Z
+A-9002,push,marketing,Y,2026-04-10T18:00:00Z
+A-9003,push,marketing,N,2026-04-11T18:00:00Z

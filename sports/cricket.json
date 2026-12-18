@@ -1,0 +1,194 @@
+{
+  "displayName": "Cricket",
+  "competition": "Summer Smash League",
+  "season": "2026-27",
+  "clubs": [
+    {
+      "id": "harbour-strikers",
+      "name": "Harbour Strikers",
+      "venue": "Strikers Oval",
+      "suburb": "Harbourview",
+      "postcode": "9101"
+    },
+    {
+      "id": "ironbark-rangers",
+      "name": "Ironbark Rangers",
+      "venue": "Ironbark Park",
+      "suburb": "Ironbark",
+      "postcode": "9102"
+    },
+    {
+      "id": "coastal-comets",
+      "name": "Coastal Comets",
+      "venue": "Comet Ground",
+      "suburb": "Seacliff",
+      "postcode": "9103"
+    },
+    {
+      "id": "riverside-kestrels",
+      "name": "Riverside Kestrels",
+      "venue": "Kestrel Fields",
+      "suburb": "Riverside",
+      "postcode": "9104"
+    },
+    {
+      "id": "highland-thunder",
+      "name": "Highland Thunder",
+      "venue": "Thunder Oval",
+      "suburb": "Highland",
+      "postcode": "9105"
+    },
+    {
+      "id": "bayside-mariners",
+      "name": "Bayside Mariners",
+      "venue": "Mariners Reserve",
+      "suburb": "Bayside",
+      "postcode": "9106"
+    }
+  ],
+  "merch": [
+    "Playing shirt",
+    "Cap",
+    "Junior bat"
+  ],
+  "experiences": [
+    "Family day pass",
+    "Nets session with players",
+    "Member lounge upgrade",
+    "Junior clinic"
+  ],
+  "membershipTiers": [
+    "General",
+    "Family",
+    "Premium"
+  ],
+  "heroes": [
+    {
+      "first": "Ava",
+      "last": "Kingsley",
+      "club": "harbour-strikers",
+      "scenario": "Lapsed family member with two juniors; old email in ticketing",
+      "membership": "lapsed",
+      "juniors": 2,
+      "sources": [
+        "ticketing",
+        "membership",
+        "app"
+      ],
+      "identityDemo": true
+    },
+    {
+      "first": "Noah",
+      "last": "Petrakis",
+      "club": "coastal-comets",
+      "scenario": "Ticket holder at an abandoned match",
+      "membership": "active",
+      "juniors": 0,
+      "sources": [
+        "ticketing",
+        "membership",
+        "retail"
+      ]
+    },
+    {
+      "first": "Mia",
+      "last": "Okafor",
+      "club": "riverside-kestrels",
+      "scenario": "App user, first season, no membership",
+      "membership": "never",
+      "juniors": 1,
+      "sources": [
+        "ticketing",
+        "app"
+      ]
+    }
+  ],
+  "id": "cricket",
+  "notice": "All clubs, venues, suburbs and people are fictional.",
+  "journeys": {
+    "scheduled": {
+      "slug": "winback",
+      "name": "Lapsed member win-back",
+      "description": "Lapsed members who accept marketing email, before the season starts",
+      "audience": {
+        "membership_status": [
+          "lapsed"
+        ]
+      },
+      "hero": 1,
+      "email": {
+        "subject": "We saved you a seat, {{Attributes.Customer.FirstName}}",
+        "body": "The new season starts soon and your membership is waiting. Renew this week and get first pick of seats.",
+        "eyebrow": "Membership renewal",
+        "headline": "{{Attributes.Customer.FirstName}}, we saved you a seat",
+        "details": [
+          [
+            "Season",
+            "Summer Smash League 2026-27"
+          ],
+          [
+            "Your offer",
+            "First pick of seats"
+          ],
+          [
+            "Renew by",
+            "The end of this week"
+          ]
+        ],
+        "cta": "Renew my membership"
+      }
+    },
+    "event": {
+      "slug": "rainout",
+      "name": "Rain-out ticket credit",
+      "description": "Ticket holders at a match abandoned by rain",
+      "eventType": "match_abandoned",
+      "hero": 2,
+      "sample": {
+        "item_id": "FIX-coastal-comets-v-riverside-kestrels",
+        "value": "25.00"
+      },
+      "email": {
+        "subject": "Rain stopped play, your ticket credit is ready",
+        "body": "Rain stopped play, but your day is not lost. We have added a $25 ticket credit for another Summer Smash League match.",
+        "eyebrow": "Match abandoned",
+        "headline": "Rain stopped play. Your credit is ready.",
+        "details": [
+          [
+            "Match",
+            "Coastal Comets v Riverside Kestrels"
+          ],
+          [
+            "Ticket credit",
+            "$25.00, already on your account"
+          ],
+          [
+            "Use it on",
+            "Any Summer Smash League match this season"
+          ]
+        ],
+        "cta": "Choose my next match"
+      }
+    },
+    "push": {
+      "slug": "next-game",
+      "name": "Your next game",
+      "description": "App users with juniors, with a fixture chosen by Predictive Insights",
+      "audience": {
+        "app_user": [
+          "true"
+        ],
+        "juniors": [
+          "1",
+          "2"
+        ]
+      },
+      "hero": 3,
+      "title": "Your next game",
+      "bodyPrefix": "Your next game: ",
+      "candidates": {
+        "category": "fixture"
+      }
+    }
+  }
+}

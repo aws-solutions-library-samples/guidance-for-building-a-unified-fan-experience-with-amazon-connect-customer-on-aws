@@ -1,0 +1,5 @@
+app_user_id,item,event,at
+A-9001,FIX-harbour-strikers-v-ironbark-rangers,view,2026-09-01T10:00:00Z
+A-9001,FIX-harbour-strikers-v-ironbark-rangers,purchase,2026-09-01T10:05:00Z
+A-9002,FIX-coastal-comets-v-riverside-kestrels,view,2026-09-02T11:00:00Z
+A-9003,MER-harbour-strikers-cap,view,2026-09-03T12:00:00Z

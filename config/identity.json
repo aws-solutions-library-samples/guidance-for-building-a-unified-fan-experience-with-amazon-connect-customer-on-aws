@@ -1,0 +1,34 @@
+{
+  "description": "The identity contract: the columns every source record carries into AWS Entity Resolution, and the rules that decide two records are the same fan. The CDK identity stack, the data generator, scripts/identity.py and scripts/import.py all read this file. See docs/DATA-CONTRACT.md.",
+  "sourceSystems": ["ticketing", "membership", "retail", "app"],
+  "fields": [
+    { "name": "record_id", "type": "UNIQUE_ID", "required": true,
+      "description": "Unique within the export. Prefix it per system (TIC-, MEM-, RET-, APP-) so IDs never collide across systems." },
+    { "name": "source_system", "type": "STRING", "required": true,
+      "description": "One of sourceSystems. scripts/import.py sets it from the mapping." },
+    { "name": "first_name", "type": "NAME_FIRST", "matchKey": "first_name", "required": true,
+      "description": "Given name as the system holds it. Trimmed before matching." },
+    { "name": "last_name", "type": "NAME_LAST", "matchKey": "last_name", "required": true,
+      "description": "Family name as the system holds it. Trimmed before matching." },
+    { "name": "email", "type": "EMAIL_ADDRESS", "matchKey": "email", "required": false,
+      "description": "Lowercased and trimmed before matching." },
+    { "name": "phone", "type": "PHONE_NUMBER", "matchKey": "phone", "required": false,
+      "description": "Any local format. Standardised to E.164 before matching, with the default country code." },
+    { "name": "date_of_birth", "type": "DATE", "matchKey": "date_of_birth", "required": false, "hashOutput": true,
+      "description": "Standardised to YYYY-MM-DD before matching. Hashed in the Entity Resolution output and never loaded into Customer Profiles." },
+    { "name": "postcode", "type": "STRING", "required": false,
+      "description": "Kept for profile attributes. Not a match key: many fans share a postcode." }
+  ],
+  "rules": [
+    { "name": "SameEmail", "matchingKeys": ["email"],
+      "why": "Most duplicates share an email once case and whitespace are normalised." },
+    { "name": "SamePhoneAndSurname", "matchingKeys": ["phone", "last_name"],
+      "why": "A changed email still matches on phone plus surname. Phone alone would merge households." },
+    { "name": "SameNameAndBirthDate", "matchingKeys": ["first_name", "last_name", "date_of_birth"],
+      "why": "No shared email or phone: the same full name and date of birth. Name alone would merge strangers." }
+  ],
+  "standardise": {
+    "defaultCountryCode": "1",
+    "dateFormats": ["%Y-%m-%d", "%d/%m/%Y", "%d %b %Y"]
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "displayName": "Soccer",
+  "competition": "Coastal Football League",
+  "season": "2026-27",
+  "clubs": [
+    {
+      "id": "eastport-fc",
+      "name": "Eastport FC",
+      "venue": "Eastport Park",
+      "suburb": "Eastport",
+      "postcode": "9301"
+    },
+    {
+      "id": "westvale-united",
+      "name": "Westvale United",
+      "venue": "Westvale Stadium",
+      "suburb": "Westvale",
+      "postcode": "9302"
+    },
+    {
+      "id": "northbridge-city",
+      "name": "Northbridge City",
+      "venue": "Northbridge Oval",
+      "suburb": "Northbridge",
+      "postcode": "9303"
+    },
+    {
+      "id": "lakeside-rovers",
+      "name": "Lakeside Rovers",
+      "venue": "Rovers Field",
+      "suburb": "Lakeside",
+      "postcode": "9304"
+    },
+    {
+      "id": "harbourside-fc",
+      "name": "Harbourside FC",
+      "venue": "Harbourside Arena",
+      "suburb": "Harbourside",
+      "postcode": "9305"
+    },
+    {
+      "id": "summit-athletic",
+      "name": "Summit Athletic",
+      "venue": "Summit Park",
+      "suburb": "Summit",
+      "postcode": "9306"
+    }
+  ],
+  "merch": [
+    "Home kit",
+    "Away kit",
+    "Beanie"
+  ],
+  "experiences": [
+    "Kids clinic",
+    "Stadium tour",
+    "Matchday mascot",
+    "Supporters lounge"
+  ],
+  "membershipTiers": [
+    "Flex",
+    "Season",
+    "Founder"
+  ],
+  "heroes": [
+    {
+      "first": "Zara",
+      "last": "Mendes",
+      "club": "eastport-fc",
+      "scenario": "First-time attendee, one game this season",
+      "membership": "never",
+      "juniors": 0,
+      "sources": [
+        "ticketing"
+      ],
+      "attributes": {
+        "games_this_season": "1"
+      }
+    },
+    {
+      "first": "Oliver",
+      "last": "Brennan",
+      "club": "lakeside-rovers",
+      "scenario": "App basket abandoned on matchday",
+      "membership": "lapsed",
+      "juniors": 0,
+      "sources": [
+        "membership",
+        "app",
+        "retail"
+      ],
+      "identityDemo": true
+    },
+    {
+      "first": "Isla",
+      "last": "Nakamura",
+      "club": "summit-athletic",
+      "scenario": "Parent of a junior player near the club's home ground",
+      "membership": "active",
+      "juniors": 2,
+      "sources": [
+        "ticketing",
+        "membership",
+        "app"
+      ]
+    }
+  ],
+  "id": "football",
+  "notice": "All clubs, venues, suburbs and people are fictional.",
+  "journeys": {
+    "scheduled": {
+      "slug": "second-game",
+      "name": "Second-game nudge",
+      "description": "First-time attendees who accept marketing email",
+      "audience": {
+        "games_this_season": [
+          "1"
+        ],
+        "membership_status": [
+          "never"
+        ]
+      },
+      "hero": 1,
+      "email": {
+        "subject": "Thanks for coming, {{Attributes.Customer.FirstName}}, here is your next match",
+        "body": "Thanks for joining us at your first match this season. Come back for a second and bring a friend: the second ticket is on us.",
+        "eyebrow": "Your next match",
+        "headline": "Thanks for coming, {{Attributes.Customer.FirstName}}",
+        "details": [
+          [
+            "Offer",
+            "Your friend's ticket is on us"
+          ],
+          [
+            "Valid for",
+            "Your next home match"
+          ],
+          [
+            "Competition",
+            "Coastal Football League 2026-27"
+          ]
+        ],
+        "cta": "Pick my next match"
+      }
+    },
+    "event": {
+      "slug": "basket",
+      "name": "Matchday basket reminder",
+      "description": "Fans who accept marketing email and left items in the app basket on matchday",
+      "eventType": "basket_abandoned",
+      "hero": 2,
+      "sample": {
+        "item_id": "MER-lakeside-rovers-home-kit",
+        "value": "79.00"
+      },
+      "email": {
+        "subject": "Your basket is still waiting",
+        "body": "You left something in your basket. Your items are saved, and you can collect them at the ground on matchday.",
+        "eyebrow": "Matchday basket",
+        "headline": "Your basket is still waiting",
+        "details": [
+          [
+            "In your basket",
+            "Lakeside Rovers home kit"
+          ],
+          [
+            "Price",
+            "$79.00"
+          ],
+          [
+            "Collect",
+            "At the ground on matchday"
+          ]
+        ],
+        "cta": "Finish my order"
+      }
+    },
+    "push": {
+      "slug": "kids-clinic",
+      "name": "Kids clinic recommendation",
+      "description": "App users with juniors, with the clinic Predictive Insights ranks highest",
+      "audience": {
+        "app_user": [
+          "true"
+        ],
+        "juniors": [
+          "1",
+          "2"
+        ]
+      },
+      "hero": 3,
+      "title": "A clinic for your junior",
+      "bodyPrefix": "Places are open: ",
+      "candidates": {
+        "category": "experience",
+        "namePrefix": "Kids clinic"
+      }
+    }
+  }
+}

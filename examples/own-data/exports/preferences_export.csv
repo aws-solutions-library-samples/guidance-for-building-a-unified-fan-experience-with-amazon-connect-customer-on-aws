@@ -1,0 +1,6 @@
+member_no,channel,purpose,consent,changed_at
+M-501,email,marketing,Y,2026-03-01T10:00:00Z
+M-501,email,partner_offers,N,2026-03-01T10:00:00Z
+M-502,email,marketing,N,2025-11-12T09:30:00Z
+M-503,email,marketing,Y,2026-01-20T08:00:00Z
+M-504,email,marketing,Y,2026-02-02T12:00:00Z

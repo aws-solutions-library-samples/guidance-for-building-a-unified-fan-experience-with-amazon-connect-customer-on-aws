@@ -1,12 +1,30 @@
-### vsCode ###
-.vscode
-
-### macOS ###
-# General
+node_modules/
+cdk.out/
+dist/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+generated-data/
+# Your own fan data, written by scripts/import.py. Never commit it.
+imported-data/
+my-data/
+*.log
 .DS_Store
+Thumbs.db
+desktop.ini
+cdk.context.json
+
+# Office lock files and Word files generated from the Markdown sources
+~$*
+*.docx
+
+# From the Guidance sample code template
+.vscode
+.idea
 .AppleDouble
 .LSOverride
-# Files that might appear in the root of a volume
 .DocumentRevisions-V100
 .fseventsd
 .Spotlight-V100
@@ -14,14 +32,4 @@
 .Trashes
 .VolumeIcon.icns
 .com.apple.timemachine.donotpresent
-
-**/node_modules
-**/dist
 **/build
-**/.DS_Store
-**/.angular
-**/.idea
-cdk.out
-**/data/**.csv
-
-.env

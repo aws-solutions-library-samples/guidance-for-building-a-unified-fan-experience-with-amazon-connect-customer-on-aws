@@ -1,0 +1,145 @@
+{
+  "description": "Worked example: a fictional club's ticketing, membership and app exports, with their own column names, formats and consent codes, mapped onto the Guidance's data contract. Copy this file next to your own exports and change the file names and columns.",
+  "sport": "cricket",
+  "sources": {
+    "ticketing": {
+      "file": "exports/ticketing_export.csv",
+      "recordIdPrefix": "TIC-",
+      "columns": {
+        "record_id": "TicketAccountId",
+        "first_name": "GivenName",
+        "last_name": "Surname",
+        "email": "Email",
+        "phone": "MobilePhone",
+        "date_of_birth": "BirthDate",
+        "postcode": "Postcode",
+        "club": "HomeClub"
+      }
+    },
+    "membership": {
+      "file": "exports/membership_export.csv",
+      "recordIdPrefix": "MEM-",
+      "columns": {
+        "record_id": "member_no",
+        "first_name": "first",
+        "last_name": "last",
+        "email": "email_address",
+        "phone": "phone",
+        "date_of_birth": "dob",
+        "postcode": "postcode",
+        "membership_status": "status",
+        "membership_tier": "tier",
+        "member_since": "joined",
+        "juniors": "juniors"
+      }
+    },
+    "app": {
+      "file": "exports/app_export.csv",
+      "recordIdPrefix": "APP-",
+      "columns": {
+        "record_id": "app_user_id",
+        "first_name": "first_name",
+        "last_name": "last_name",
+        "email": "login_email",
+        "phone": "phone_number",
+        "date_of_birth": "birthday",
+        "postcode": "postcode"
+      }
+    }
+  },
+  "preferences": [
+    {
+      "file": "exports/preferences_export.csv",
+      "sourceSystem": "membership",
+      "columns": {
+        "record_id": "member_no",
+        "channel": "channel",
+        "purpose": "purpose",
+        "state": "consent",
+        "updated_at": "changed_at"
+      },
+      "values": {
+        "state": {
+          "Y": "opted_in",
+          "N": "opted_out"
+        }
+      }
+    },
+    {
+      "file": "exports/app_preferences_export.csv",
+      "sourceSystem": "app",
+      "columns": {
+        "record_id": "app_user_id",
+        "channel": "channel",
+        "purpose": "purpose",
+        "state": "consent",
+        "updated_at": "changed_at"
+      },
+      "values": {
+        "state": {
+          "Y": "opted_in",
+          "N": "opted_out"
+        }
+      }
+    }
+  ],
+  "interactions": {
+    "file": "exports/interactions_export.csv",
+    "sourceSystem": "app",
+    "columns": {
+      "record_id": "app_user_id",
+      "item_id": "item",
+      "event_type": "event",
+      "timestamp": "at"
+    }
+  },
+  "devices": {
+    "file": "exports/devices_export.csv",
+    "sourceSystem": "app",
+    "columns": {
+      "device_id": "device",
+      "record_id": "app_user_id",
+      "platform": "platform",
+      "token": "push_token"
+    }
+  },
+  "items": {
+    "file": "exports/items_export.csv",
+    "columns": {
+      "item_id": "sku",
+      "category": "type",
+      "name": "title",
+      "club": "club",
+      "venue": "venue"
+    }
+  },
+  "testPeople": [
+    {
+      "emails": [
+        "riley.brennan@example.com",
+        "riley.b77@example.net"
+      ],
+      "first": "Riley",
+      "last": "Brennan",
+      "scenario": "Consenting colleague, member with juniors"
+    },
+    {
+      "emails": [
+        "jordan.vale@example.com",
+        "jvale@example.org",
+        "jv.app@example.net"
+      ],
+      "first": "Jordan",
+      "last": "Vale",
+      "scenario": "Consenting colleague, a different email in every system"
+    },
+    {
+      "emails": [
+        "priya.raman@example.com"
+      ],
+      "first": "Priya",
+      "last": "Raman",
+      "scenario": "Consenting colleague, app user without a membership"
+    }
+  ]
+}

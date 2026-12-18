@@ -1,0 +1,5 @@
+member_no,first,last,email_address,phone,dob,postcode,status,tier,joined,juniors
+M-501,Riley,Brennan,riley.brennan@example.com,+19505550110,1988-04-03,9101,active,Family,2016,2
+M-502,Samuel,Okoye,SAM.OKOYE@EXAMPLE.COM,+19515550121,1990-01-30,9102,lapsed,General,2019,0
+M-503,Jordan,Vale,jordan.vale@example.com,,1975-11-14,9103,active,Premium,2011,1
+M-504,Casey,Doyle,casey.doyle@example.org,+19545550155,1984-05-18,9105,active,General,2022,0

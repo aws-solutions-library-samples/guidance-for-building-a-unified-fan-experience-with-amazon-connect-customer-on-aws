@@ -1,0 +1,6 @@
+TicketAccountId,GivenName,Surname,Email,MobilePhone,BirthDate,Postcode,HomeClub
+10001,Riley,Brennan,riley.b77@example.net,950-555-0110,03/04/1988,9101,harbour-strikers
+10002,Sam,Okoye,sam.okoye@example.com,951-555-0121,,9102,ironbark-rangers
+10003,Jordan,Vale,jvale@example.org,,14/11/1975,9103,coastal-comets
+10004,Priya,Raman,priya.raman@example.com,952-555-0133,22/07/1992,9101,harbour-strikers
+10005,Alex,Mercer,alex.mercer@example.net,953-555-0144,09/09/1969,9104,riverside-kestrels

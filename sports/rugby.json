@@ -1,0 +1,201 @@
+{
+  "displayName": "Rugby",
+  "competition": "Southern Cup",
+  "season": "2027",
+  "clubs": [
+    {
+      "id": "southern-kauri",
+      "name": "Southern Kauri",
+      "venue": "Kauri Stadium",
+      "suburb": "Southfield",
+      "postcode": "9201"
+    },
+    {
+      "id": "northern-gales",
+      "name": "Northern Gales",
+      "venue": "Gale Park",
+      "suburb": "Northgate",
+      "postcode": "9202"
+    },
+    {
+      "id": "capital-hawks",
+      "name": "Capital Hawks",
+      "venue": "Hawks Ground",
+      "suburb": "Capital Heights",
+      "postcode": "9203"
+    },
+    {
+      "id": "plains-stallions",
+      "name": "Plains Stallions",
+      "venue": "Stallion Oval",
+      "suburb": "Plainsview",
+      "postcode": "9204"
+    },
+    {
+      "id": "coastline-breakers",
+      "name": "Coastline Breakers",
+      "venue": "Breakers Arena",
+      "suburb": "Shoreline",
+      "postcode": "9205"
+    },
+    {
+      "id": "ridge-warriors",
+      "name": "Ridge Warriors",
+      "venue": "Warrior Field",
+      "suburb": "Ridgeway",
+      "postcode": "9206"
+    }
+  ],
+  "merch": [
+    "Home jersey",
+    "Training hoodie",
+    "Scarf"
+  ],
+  "experiences": [
+    "Test match pre-sale",
+    "Captain's run access",
+    "Hospitality box",
+    "Kids rugby day"
+  ],
+  "membershipTiers": [
+    "Supporter",
+    "Season ticket",
+    "Gold"
+  ],
+  "heroes": [
+    {
+      "first": "Liam",
+      "last": "Tamati",
+      "club": "southern-kauri",
+      "scenario": "Season-ticket holder due for renewal, eight seasons tenure",
+      "membership": "active",
+      "juniors": 0,
+      "sources": [
+        "ticketing",
+        "membership",
+        "retail"
+      ],
+      "attributes": {
+        "membership_tier": "Season ticket"
+      }
+    },
+    {
+      "first": "Grace",
+      "last": "Holloway",
+      "club": "capital-hawks",
+      "scenario": "Merch buyer who attends home wins; app push opted in",
+      "membership": "never",
+      "juniors": 0,
+      "sources": [
+        "retail",
+        "app",
+        "ticketing"
+      ]
+    },
+    {
+      "first": "Ethan",
+      "last": "Rangi",
+      "club": "coastline-breakers",
+      "scenario": "Top-decile fan, attends every home test",
+      "membership": "active",
+      "juniors": 1,
+      "sources": [
+        "ticketing",
+        "membership",
+        "app",
+        "retail"
+      ],
+      "identityDemo": true
+    }
+  ],
+  "id": "rugby",
+  "notice": "All clubs, venues, suburbs and people are fictional.",
+  "journeys": {
+    "scheduled": {
+      "slug": "renewal",
+      "name": "Season-ticket renewal",
+      "description": "Active season-ticket holders who accept marketing email",
+      "audience": {
+        "membership_status": [
+          "active"
+        ],
+        "membership_tier": [
+          "Season ticket"
+        ]
+      },
+      "hero": 1,
+      "email": {
+        "subject": "Your seat for next season, {{Attributes.Customer.FirstName}}",
+        "body": "Renewals for next season's Southern Cup are open. Keep your seat and your season-ticket price by renewing before the end of the month.",
+        "eyebrow": "Season tickets 2027",
+        "headline": "{{Attributes.Customer.FirstName}}, your seat is waiting",
+        "details": [
+          [
+            "Competition",
+            "Southern Cup 2027"
+          ],
+          [
+            "Your price",
+            "Held at this season's price"
+          ],
+          [
+            "Renew by",
+            "The end of the month"
+          ]
+        ],
+        "cta": "Renew my season ticket"
+      }
+    },
+    "event": {
+      "slug": "home-win",
+      "name": "Home-win merchandise offer",
+      "description": "Fans who accept marketing email, after their club wins at home",
+      "eventType": "home_win",
+      "hero": 2,
+      "sample": {
+        "item_id": "MER-capital-hawks-home-jersey",
+        "value": "20"
+      },
+      "email": {
+        "subject": "What a win, celebrate in the home jersey",
+        "body": "That was a big win at home. For the next 48 hours, the home jersey is 20% off in the club store.",
+        "eyebrow": "Home win",
+        "headline": "What a win. Celebrate in the home jersey.",
+        "details": [
+          [
+            "Offer",
+            "20% off the Capital Hawks home jersey"
+          ],
+          [
+            "Valid for",
+            "48 hours"
+          ],
+          [
+            "Where",
+            "Club store and the club app"
+          ]
+        ],
+        "cta": "Shop the jersey"
+      }
+    },
+    "push": {
+      "slug": "test-presale",
+      "name": "Test match pre-sale",
+      "description": "Active members on the app, with the fixture Predictive Insights ranks highest",
+      "audience": {
+        "app_user": [
+          "true"
+        ],
+        "membership_status": [
+          "active"
+        ]
+      },
+      "hero": 3,
+      "title": "Pre-sale opens today",
+      "bodyPrefix": "Members get first access: ",
+      "candidates": {
+        "category": "fixture"
+      }
+    }
+  }
+}

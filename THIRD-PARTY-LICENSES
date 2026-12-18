@@ -1,0 +1,39 @@
+Third-party software and content
+================================
+
+This repository contains no copied third-party source code, data, fonts or images. Every
+dependency below is installed by the package manager at build time and is not committed.
+
+npm dependencies (package.json, versions pinned in package-lock.json)
+--------------------------------------------------------------------
+
+| Package | Version | Licence | Use |
+|---|---|---|---|
+| aws-cdk-lib | 2.279.0 | Apache-2.0 | CDK constructs (runtime) |
+| constructs | 10.7.0 | Apache-2.0 | CDK construct model (runtime) |
+| cdk-nag | 3.0.2 | Apache-2.0 | AWS Solutions checks in tests |
+| aws-cdk | 2.1151.0 | Apache-2.0 | CDK CLI (development) |
+| typescript | 5.9.3 | Apache-2.0 | Compiler (development) |
+| @types/node | 24.13.3 | MIT | Type definitions (development) |
+| undici-types | 7.18.2 | MIT | Transitive type definitions of @types/node (development) |
+| @aws-cdk/asset-awscli-v1, @aws-cdk/asset-node-proxy-agent-v6, @aws-cdk/cloud-assembly-schema | see package-lock.json | Apache-2.0 | Transitive dependencies of aws-cdk-lib |
+
+aws-cdk-lib bundles further packages under their own licences; see its published
+`THIRD_PARTY_LICENSES` file.
+
+Runtime libraries not shipped in this repository
+------------------------------------------------
+
+- AWS Lambda functions use the AWS SDK for JavaScript v3 included in the Lambda Node.js
+  runtime (Apache-2.0). Nothing is bundled into the function code.
+- The Python scripts use the AWS SDK for Python, boto3 (Apache-2.0), which the deployer installs.
+  The data generator and tests use the Python standard library only.
+
+Content
+-------
+
+- Synthetic fan names in `data-generator/generate.py` are common given names and surnames listed
+  by the authors. They are not taken from a third-party dataset.
+- Clubs, venues, competitions and merchandise in `sports/` are fictional and written for this sample.
+- Architecture diagrams use the AWS Architecture Icons through the draw.io AWS shape library, as
+  permitted by the AWS Architecture Icons terms.

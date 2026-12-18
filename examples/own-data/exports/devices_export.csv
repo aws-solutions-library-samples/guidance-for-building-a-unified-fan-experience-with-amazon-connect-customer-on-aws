@@ -1,0 +1,3 @@
+device,app_user_id,platform,push_token
+dev-1,A-9001,GCM,invalid.example.dev-1.token
+dev-2,A-9003,APNS,invalid.example.dev-2.token

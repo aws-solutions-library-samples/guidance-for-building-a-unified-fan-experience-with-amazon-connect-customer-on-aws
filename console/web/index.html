@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unified Fan Experience with Amazon Connect Customer Profiles</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/device.js" defer></script>
+  <script src="/pitch.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#stage">Skip to scene</a>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <div class="brand-name">Unified Fan Experience</div>
+        <div class="brand-sub">Amazon Connect Customer &middot; one identity, one profile, journeys that honor every preference</div>
+      </div>
+    </div>
+    <ul class="trust-strip" id="trust-strip" aria-label="Live guarantees">
+      <li data-k="loopback" class="ok"><span class="dot"></span>127.0.0.1 only</li>
+      <li data-k="role"><span class="dot"></span>Scoped operator role</li>
+      <li data-k="dormant"><span class="dot"></span>Campaigns dormant</li>
+      <li data-k="dry"><span class="dot"></span>Nothing is sent</li>
+    </ul>
+    <nav class="sports" id="sports" aria-label="Sport"></nav>
+    <button class="ghost" id="ready" type="button" title="Run every guardrail check, live"><span class="refresh-dot" aria-hidden="true"></span><span id="ready-label">Preflight</span></button>
+    <button class="ghost" id="reset" type="button" title="Clear the trace and every result">Reset</button>
+  </header>
+
+  <nav class="scenes" aria-label="Demo scenes"><ol id="scene-nav"></ol></nav>
+
+  <main id="stage" tabindex="-1">
+    <section class="scene" id="scene" aria-labelledby="h-scene">
+      <div class="scene-head">
+        <p class="eyebrow" id="eyebrow"></p>
+        <h1 id="h-scene"></h1>
+        <p class="lede" id="lede"></p>
+      </div>
+      <div class="with-device">
+        <div class="main-col">
+        <div class="panel run-panel">
+          <div class="run-head">
+            <div>
+              <h2 id="run-title">The dry run</h2>
+              <p class="muted" id="run-sub">Every call below is made now, as the operator role, against the deployed account.</p>
+            </div>
+            <div class="stopwatch" aria-live="polite">
+              <span class="num" id="watch">0.0</span><span class="unit" id="watch-unit">s</span>
+              <span class="target" id="watch-target">Run the scene</span>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="primary" id="run" type="button">Run</button>
+            <span class="muted small" id="run-note"></span>
+          </div>
+          <div class="audience" id="audience" hidden>
+            <div class="aud"><b id="aud-business">0</b><span>in the business audience</span></div>
+            <div class="aud send"><b id="aud-send">0</b><span>would receive it: the demo fan</span></div>
+          </div>
+          <div class="headline" id="headline" hidden></div>
+          <ol class="steps" id="steps" aria-live="polite"></ol>
+          <div class="send-gate" id="send-gate" hidden>
+            <p class="muted small">The console cannot send. To send this one email to the demo fan, review the dry run and run:</p>
+            <code id="send-command"></code>
+          </div>
+        </div>
+        <div class="panel pitch-panel"><div id="pitch" aria-label="Live map of this scene"></div></div>
+        </div>
+        <div id="device" class="device-col"></div>
+      </div>
+      <div class="merge" id="merge" hidden aria-live="polite"></div>
+      <div class="ingest" id="ingest" hidden aria-live="polite"></div>
+      <div class="stages" id="stages" aria-label="Each step of the architecture" aria-live="polite"></div>
+      <p class="notice" id="notice"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span id="status-line" aria-live="polite">Connecting to the console</span>
+    <span class="keys">&larr; &rarr; scenes &middot; R run &middot; Synthetic fans only</span>
+  </footer>
+</body>
+</html>

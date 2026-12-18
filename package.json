@@ -1,0 +1,37 @@
+{
+  "name": "guidance-for-building-a-unified-fan-experience-with-amazon-connect-customer-profiles",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Guidance for Building a Unified Fan Experience with Amazon Connect Customer Profiles and Entity Resolution",
+  "license": "MIT-0",
+  "engines": {
+    "node": ">=22 <25"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/test/*.test.js && npm run test:data",
+    "synth": "npm run build && cdk synth --all",
+    "preflight": "npm run build && node dist/scripts/preflight.js",
+    "deploy": "python3 scripts/deploy.py",
+    "destroy": "cdk destroy --all --force",
+    "data": "python3 data-generator/generate.py --sport all",
+    "identity": "python3 scripts/identity.py --sport",
+    "drop": "python3 scripts/drop.py --sport",
+    "land": "python3 scripts/land.py --sport",
+    "predictive": "python3 scripts/predictive.py",
+    "push": "python3 scripts/push.py",
+    "test:data": "python3 -m unittest discover -s test -p 'test_*.py'",
+    "diagrams": "python3 docs/architecture/generate.py --out docs/architecture/fan360",
+    "console": "python3 -m console"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "2.279.0",
+    "cdk-nag": "3.0.2",
+    "constructs": "10.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.3",
+    "aws-cdk": "2.1151.0",
+    "typescript": "5.9.3"
+  }
+}

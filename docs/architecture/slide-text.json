@@ -1,0 +1,210 @@
+{
+  "title": "Guidance for Building a Unified Fan Experience with Amazon Connect Customer",
+  "description": "This architecture shows how sports organizations resolve one identity per fan, build a Fan 360 in Customer Profiles, and run preference-aware email and app push journeys with Amazon Connect Customer.",
+  "links": {
+    "Amazon Data Firehose": "https://aws.amazon.com/firehose/",
+    "Amazon Simple Queue Service (Amazon SQS)": "https://aws.amazon.com/sqs/",
+    "Amazon Simple Storage Service (Amazon S3)": "https://aws.amazon.com/s3/",
+    "AWS Entity Resolution": "https://aws.amazon.com/entity-resolution/",
+    "AWS Glue": "https://aws.amazon.com/glue/",
+    "Amazon Connect": "https://aws.amazon.com/connect/",
+    "Amazon AppFlow": "https://aws.amazon.com/appflow/",
+    "Amazon Simple Email Service (Amazon SES)": "https://aws.amazon.com/ses/",
+    "AWS Step Functions": "https://aws.amazon.com/step-functions/",
+    "Amazon EventBridge": "https://aws.amazon.com/eventbridge/",
+    "AWS Lambda": "https://aws.amazon.com/lambda/",
+    "Amazon DynamoDB": "https://aws.amazon.com/dynamodb/",
+    "AWS End User Messaging": "https://aws.amazon.com/end-user-messaging/",
+    "AWS Key Management Service (AWS KMS)": "https://aws.amazon.com/kms/",
+    "AWS Identity and Access Management (IAM)": "https://aws.amazon.com/iam/",
+    "Amazon Connect Customer": "https://aws.amazon.com/connect/"
+  },
+  "steps": [
+    [
+      [
+        "Source systems land records raw in an ",
+        false
+      ],
+      [
+        "Amazon Simple Storage Service (Amazon S3)",
+        true
+      ],
+      [
+        " bucket by file upload, Amazon AppFlow or ",
+        false
+      ],
+      [
+        "Amazon Data Firehose",
+        true
+      ],
+      [
+        ", and a transform step maps them onto one data contract.",
+        false
+      ]
+    ],
+    [
+      [
+        "AWS Key Management Service (AWS KMS)",
+        true
+      ],
+      [
+        " encrypts fan data. ",
+        false
+      ],
+      [
+        "AWS Identity and Access Management (IAM)",
+        true
+      ],
+      [
+        " roles give least-privilege access.",
+        false
+      ]
+    ],
+    [
+      [
+        "When every system has delivered, ",
+        false
+      ],
+      [
+        "Amazon EventBridge",
+        true
+      ],
+      [
+        " starts ",
+        false
+      ],
+      [
+        "AWS Step Functions",
+        true
+      ],
+      [
+        ". ",
+        false
+      ],
+      [
+        "AWS Entity Resolution",
+        true
+      ],
+      [
+        " reads the records through an ",
+        false
+      ],
+      [
+        "AWS Glue",
+        true
+      ],
+      [
+        " table and assigns one ID per fan.",
+        false
+      ]
+    ],
+    [
+      [
+        "When matching finishes, Step Functions loads the fans into Customer Profiles in ",
+        false
+      ],
+      [
+        "Amazon Connect Customer",
+        true
+      ],
+      [
+        ". ",
+        false
+      ],
+      [
+        "Amazon AppFlow",
+        true
+      ],
+      [
+        " imports the item catalog.",
+        false
+      ]
+    ],
+    [
+      [
+        "Segments combine each sport's audience with the fan's latest preference. Opt-outs arrive in seconds through ",
+        false
+      ],
+      [
+        "Amazon EventBridge",
+        true
+      ],
+      [
+        " and ",
+        false
+      ],
+      [
+        "Amazon Simple Queue Service (Amazon SQS)",
+        true
+      ],
+      [
+        ".",
+        false
+      ]
+    ],
+    [
+      [
+        "Predictive Insights recommends items from AI models trained on fan interactions.",
+        false
+      ]
+    ],
+    [
+      [
+        "The marketing team starts outbound campaigns that email a segment on a schedule or when an event trigger fires.",
+        false
+      ]
+    ],
+    [
+      [
+        "Outbound campaigns send each email through ",
+        false
+      ],
+      [
+        "Amazon Simple Email Service (Amazon SES)",
+        true
+      ],
+      [
+        ", which delivers it to fans.",
+        false
+      ]
+    ],
+    [
+      [
+        "A segment snapshot in Amazon S3 starts the push workflow, which decides fans in batches.",
+        false
+      ]
+    ],
+    [
+      [
+        "An ",
+        false
+      ],
+      [
+        "AWS Lambda",
+        true
+      ],
+      [
+        " function validates each fan's push preference, gets a recommendation and records the decision in ",
+        false
+      ],
+      [
+        "Amazon DynamoDB",
+        true
+      ],
+      [
+        ".",
+        false
+      ]
+    ],
+    [
+      [
+        "AWS End User Messaging",
+        true
+      ],
+      [
+        " delivers push notifications to fans who have opted in to them.",
+        false
+      ]
+    ]
+  ]
+}
