@@ -254,64 +254,75 @@ export class EngagementStack extends Stack {
 
   private outboundCampaignsEnablement(config: Fan360Config, key: kms.IKey): cr.Provider {
     const code = lambda.Code.fromAsset(path.join(__dirname, '..', '..', 'lambda', 'outbound-campaigns-enablement'));
-    const role = new iam.Role(this, 'EnablementRole', {
-      assumedBy: new iam.ServicePrincipal('lambda.amazonaws.com'),
-      description: 'Turns on outbound campaigns for one Connect instance',
-    });
-    const instanceArn = this.instance.attrArn;
-    role.addToPolicy(new iam.PolicyStatement({
-      sid: 'Logs',
-      actions: ['logs:CreateLogStream', 'logs:PutLogEvents'],
-      resources: [`arn:aws:logs:${config.region}:${config.account}:log-group:/aws/lambda/${config.deploymentName}-campaigns-*:*`],
-    }));
-    role.addToPolicy(new iam.PolicyStatement({
-      sid: 'OutboundCampaignsInstanceConfig',
-      actions: [
-        'connect-campaigns:StartInstanceOnboardingJob', 'connect-campaigns:GetInstanceOnboardingJobStatus',
-        'connect-campaigns:DeleteInstanceOnboardingJob', 'connect-campaigns:GetConnectInstanceConfig',
-        'connect-campaigns:PutConnectInstanceIntegration', 'connect-campaigns:DeleteConnectInstanceIntegration',
-        'connect-campaigns:ListConnectInstanceIntegrations',
-      ],
-      resources: ['*'],
-    }));
-    role.addToPolicy(new iam.PolicyStatement({
-      sid: 'ConnectInstance',
-      actions: [
-        'connect:DescribeInstance', 'connect:ListIntegrationAssociations', 'connect:CreateIntegrationAssociation',
-        'connect:DeleteIntegrationAssociation', 'connect:UpdateInstanceAttribute', 'connect:TagResource',
-      ],
-      resources: [instanceArn, `${instanceArn}/*`],
-    }));
-    role.addToPolicy(new iam.PolicyStatement({
-      sid: 'ConnectDependencies',
-      actions: [
-        'profile:GetProfileObjectTypeTemplate', 'profile:ListProfileObjectTypeTemplates',
-        'wisdom:GetKnowledgeBase', 'wisdom:TagResource', 'app-integrations:ListApplications',
-        'events:PutRule', 'events:PutTargets', 'events:DeleteRule', 'events:RemoveTargets', 'events:DescribeRule',
-        'iam:GetRole',
-      ],
-      resources: ['*'],
-    }));
-    const domainArn = this.formatArn({ service: 'profile', resource: 'domains', resourceName: config.customerProfilesDomainName });
-    role.addToPolicy(new iam.PolicyStatement({
-      sid: 'CustomerProfilesDomain',
-      actions: [
-        'profile:GetDomain', 'profile:GetProfileObjectType', 'profile:ListProfileObjectTypes', 'profile:PutProfileObjectType',
-        'profile:GetIntegration', 'profile:ListIntegrations', 'profile:PutIntegration',
-      ],
-      resources: [domainArn, `${domainArn}/*`],
-    }));
-    role.addToPolicy(new iam.PolicyStatement({
-      sid: 'ServiceLinkedRoles',
-      actions: ['iam:CreateServiceLinkedRole', 'iam:PutRolePolicy', 'iam:AttachRolePolicy'],
-      resources: [`arn:aws:iam::${config.account}:role/aws-service-role/*`],
-    }));
-    role.addToPolicy(new iam.PolicyStatement({
-      sid: 'Key',
-      actions: ['kms:DescribeKey', 'kms:CreateGrant', 'kms:RetireGrant', 'kms:ListGrants'],
-      resources: [key.keyArn],
-    }));
-
+    // Both handlers onboard and integrate the instance, so each gets its own role with the same policy.
+    const enablementRole = (id: string, description: string): iam.Role => {
+      const role = new iam.Role(this, id, {
+        assumedBy: new iam.ServicePrincipal('lambda.amazonaws.com'),
+        description,
+      });
+      const instanceArn = this.instance.attrArn;
+      role.addToPolicy(new iam.PolicyStatement({
+        sid: 'Logs',
+        actions: ['logs:CreateLogStream', 'logs:PutLogEvents'],
+        resources: [`arn:aws:logs:${config.region}:${config.account}:log-group:/aws/lambda/${config.deploymentName}-campaigns-*:*`],
+      }));
+      role.addToPolicy(new iam.PolicyStatement({
+        sid: 'OutboundCampaignsInstanceConfig',
+        actions: [
+          'connect-campaigns:StartInstanceOnboardingJob', 'connect-campaigns:GetInstanceOnboardingJobStatus',
+          'connect-campaigns:DeleteInstanceOnboardingJob', 'connect-campaigns:GetConnectInstanceConfig',
+          'connect-campaigns:PutConnectInstanceIntegration', 'connect-campaigns:DeleteConnectInstanceIntegration',
+          'connect-campaigns:ListConnectInstanceIntegrations',
+        ],
+        resources: ['*'],
+      }));
+      role.addToPolicy(new iam.PolicyStatement({
+        sid: 'ConnectInstance',
+        actions: [
+          'connect:DescribeInstance', 'connect:ListIntegrationAssociations', 'connect:CreateIntegrationAssociation',
+          'connect:DeleteIntegrationAssociation', 'connect:UpdateInstanceAttribute', 'connect:TagResource',
+        ],
+        resources: [instanceArn, `${instanceArn}/*`],
+      }));
+      role.addToPolicy(new iam.PolicyStatement({
+        sid: 'ConnectDependencies',
+        actions: [
+          'profile:GetProfileObjectTypeTemplate', 'profile:ListProfileObjectTypeTemplates',
+          'wisdom:GetKnowledgeBase', 'wisdom:TagResource', 'app-integrations:ListApplications',
+          'events:PutRule', 'events:PutTargets', 'events:DeleteRule', 'events:RemoveTargets', 'events:DescribeRule',
+          'iam:GetRole',
+        ],
+        resources: ['*'],
+      }));
+      const domainArn = this.formatArn({ service: 'profile', resource: 'domains', resourceName: config.customerProfilesDomainName });
+      role.addToPolicy(new iam.PolicyStatement({
+        sid: 'CustomerProfilesDomain',
+        actions: [
+          'profile:GetDomain', 'profile:GetProfileObjectType', 'profile:ListProfileObjectTypes', 'profile:PutProfileObjectType',
+          'profile:GetIntegration', 'profile:ListIntegrations', 'profile:PutIntegration',
+        ],
+        resources: [domainArn, `${domainArn}/*`],
+      }));
+      role.addToPolicy(new iam.PolicyStatement({
+        sid: 'ServiceLinkedRoles',
+        actions: ['iam:CreateServiceLinkedRole', 'iam:PutRolePolicy', 'iam:AttachRolePolicy'],
+        resources: [`arn:aws:iam::${config.account}:role/aws-service-role/*`],
+      }));
+      role.addToPolicy(new iam.PolicyStatement({
+        sid: 'Key',
+        actions: ['kms:DescribeKey', 'kms:CreateGrant', 'kms:RetireGrant', 'kms:ListGrants'],
+        resources: [key.keyArn],
+      }));
+      // Findings whose evidence contains an ARN cannot be acknowledged here (CDK reserves
+      // '::'), so they are reviewed, with reasons, in test/stacks.test.ts.
+      acknowledge(role, 'AwsSolutions-IAM5[Resource::*]', 'Outbound campaigns instance-configuration actions, and the profile, wisdom and EventBridge calls the service makes on the caller\'s behalf, do not support resource-level permissions.');
+      acknowledge(role, 'AwsSolutions-IAM5[Resource::<Instance.Arn>/*]', 'Integration associations are child resources of this one Connect instance.');
+      return role;
+    };
+    const roles = {
+      OnEvent: enablementRole('EnablementRole', 'Starts outbound campaigns onboarding for one Connect instance'),
+      IsComplete: enablementRole('EnablementCheckRole', 'Waits for outbound campaigns onboarding and integrates one Connect instance'),
+    };
     const fn = (name: string, handler: string) => {
       const logGroup = new logs.LogGroup(this, `${name}Logs`, {
         logGroupName: `/aws/lambda/${config.deploymentName}-campaigns-${name.toLowerCase()}`,
@@ -324,7 +335,7 @@ export class EngagementStack extends Stack {
         architecture: lambda.Architecture.ARM_64,
         handler,
         code,
-        role,
+        role: roles[name as keyof typeof roles],
         timeout: Duration.minutes(2),
         logGroup,
         description: `Outbound campaigns enablement: ${name}`,
@@ -338,10 +349,6 @@ export class EngagementStack extends Stack {
       totalTimeout: Duration.minutes(30),
     });
 
-    // Findings whose evidence contains an ARN cannot be acknowledged here (CDK reserves
-    // '::'), so they are reviewed, with reasons, in test/stacks.test.ts.
-    acknowledge(role, 'AwsSolutions-IAM5[Resource::*]', 'Outbound campaigns instance-configuration actions, and the profile, wisdom and EventBridge calls the service makes on the caller\'s behalf, do not support resource-level permissions.');
-    acknowledge(role, 'AwsSolutions-IAM5[Resource::<Instance.Arn>/*]', 'Integration associations are child resources of this one Connect instance.');
     // The Provider framework's own functions, roles and waiter state machine.
     acknowledge(provider, 'AwsSolutions-L1', 'CDK Provider framework pins its own runtime.');
     acknowledge(provider, 'AwsSolutions-SF1', 'Provider framework waiter carries no data; its handlers log to CloudWatch.');

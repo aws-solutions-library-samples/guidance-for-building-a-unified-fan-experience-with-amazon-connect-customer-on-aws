@@ -485,13 +485,24 @@ export class PushChannel extends Construct {
       logGroup,
       description: 'Creates the Predictive Insights recommender without waiting for training',
     });
+    const waitRole = new iam.Role(this, 'RecommenderDeletedCheckRole', {
+      assumedBy: new iam.ServicePrincipal('lambda.amazonaws.com'),
+      description: 'Reads whether this deployment\'s Predictive Insights recommender has been deleted',
+    });
+    logGroup.grantWrite(waitRole);
+    waitRole.addToPolicy(new iam.PolicyStatement({
+      actions: ['profile:GetRecommender'], resources: [domainArn, `${domainArn}/*`],
+    }));
+    waitRole.addToPolicy(new iam.PolicyStatement({
+      actions: ['kms:Decrypt', 'kms:DescribeKey'], resources: [key.keyArn],
+    }));
     const deleteWait = new lambda.Function(this, 'RecommenderDeletedCheck', {
       functionName: `${config.deploymentName}-recommender-check`,
       runtime: lambda.Runtime.NODEJS_26_X,
       architecture: lambda.Architecture.ARM_64,
       handler: 'index.isComplete',
       code: lambda.Code.fromAsset(path.join(__dirname, '..', '..', 'lambda', 'recommender')),
-      role,
+      role: waitRole,
       timeout: Duration.seconds(30),
       logGroup,
       description: 'Waits until a deleted Predictive Insights recommender has gone',

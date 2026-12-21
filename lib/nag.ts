@@ -23,13 +23,13 @@ export interface ReviewedFinding {
 }
 
 const REVIEWED: ReadonlyArray<[RegExp, RegExp, string]> = [
-  [/^Engagement\/EnablementRole\//, /^AwsSolutions-IAM5\[Resource::arn:aws:logs:[a-z0-9-]+:\d{12}:log-group:\/aws\/lambda\/[a-z0-9-]+-campaigns-\*:\*\]$/,
+  [/^Engagement\/(EnablementRole|EnablementCheckRole)\//, /^AwsSolutions-IAM5\[Resource::arn:aws:logs:[a-z0-9-]+:\d{12}:log-group:\/aws\/lambda\/[a-z0-9-]+-campaigns-\*:\*\]$/,
     'Streams in this deployment\'s two handler log groups only.'],
-  [/^Engagement\/EnablementRole\//, /^AwsSolutions-IAM5\[Resource::arn:aws:iam::\d{12}:role\/aws-service-role\/\*\]$/,
+  [/^Engagement\/(EnablementRole|EnablementCheckRole)\//, /^AwsSolutions-IAM5\[Resource::arn:aws:iam::\d{12}:role\/aws-service-role\/\*\]$/,
     'Outbound campaigns may create its service-linked role during onboarding.'],
-  [/^Engagement\/EnablementRole\//, /^AwsSolutions-IAM5\[Resource::arn:(aws|<AWS::Partition>):profile:[a-z0-9-]+:\d{12}:domains\/amazon-connect-[a-z0-9-]+-fans\/\*\]$/,
+  [/^Engagement\/(EnablementRole|EnablementCheckRole)\//, /^AwsSolutions-IAM5\[Resource::arn:(aws|<AWS::Partition>):profile:[a-z0-9-]+:\d{12}:domains\/amazon-connect-[a-z0-9-]+-fans\/\*\]$/,
     'Object types and integrations inside this deployment\'s own Customer Profiles domain.'],
-  [/^Engagement\/Push\/RecommenderHandlerRole\//, /^AwsSolutions-IAM5\[Resource::arn:(aws|<AWS::Partition>):profile:[a-z0-9-]+:\d{12}:domains\/amazon-connect-[a-z0-9-]+-fans\/\*\]$/,
+  [/^Engagement\/Push\/(RecommenderHandlerRole|RecommenderDeletedCheckRole)\//, /^AwsSolutions-IAM5\[Resource::arn:(aws|<AWS::Partition>):profile:[a-z0-9-]+:\d{12}:domains\/amazon-connect-[a-z0-9-]+-fans\/\*\]$/,
     'The recommender inside this deployment\'s own Customer Profiles domain.'],
   [/^Identity\/EntityResolutionRole\//, /^AwsSolutions-IAM5\[Resource::.+DataBucket.+\/entity-resolution\/(input|output)\/(cricket|rugby|football)\/\*\]$/,
     'Entity Resolution reads one sport\'s input prefix and writes its output prefix in this deployment\'s bucket.'],

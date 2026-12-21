@@ -603,3 +603,12 @@ test('the fast opt-out path is private, retried and dead-lettered', () => {
   assert.equal(st[0].Action, 'events:PutEvents');
   assert.equal(st[0].Condition.StringEquals['events:detail-type'], 'Fan Preference Changed');
 });
+
+test('every Guidance Lambda function has its own execution role', () => {
+  const roles = templates.flatMap((t) => Object.entries(t.findResources('AWS::Lambda::Function')))
+    .map(([id, fn]) => [id, JSON.stringify(fn.Properties.Role)] as const);
+  const byRole = new Map<string, string[]>();
+  for (const [id, role] of roles) byRole.set(role, [...(byRole.get(role) ?? []), id]);
+  const shared = [...byRole.values()].filter((ids) => ids.length > 1);
+  assert.deepEqual(shared, []);
+});

@@ -157,13 +157,21 @@ export class EmailChannel extends Construct {
       logGroup,
       description: 'Connect default email domain: identity policies and SES_IDENTITY association',
     });
+    const waiterRole = new iam.Role(this, 'DomainVerifiedCheckRole', {
+      assumedBy: new iam.ServicePrincipal('lambda.amazonaws.com'),
+      description: 'Reads whether Amazon SES has verified the Connect email domain',
+    });
+    logGroup.grantWrite(waiterRole);
+    waiterRole.addToPolicy(new iam.PolicyStatement({
+      sid: 'ReadIdentity', actions: ['ses:GetEmailIdentity'], resources: [identityArn],
+    }));
     const waiter = new lambda.Function(this, 'DomainVerifiedCheck', {
       functionName: `${config.deploymentName}-email-domain-check`,
       runtime: lambda.Runtime.NODEJS_26_X,
       architecture: lambda.Architecture.ARM_64,
       handler: 'index.isComplete',
       code: lambda.Code.fromAsset(path.join(__dirname, '..', '..', 'lambda', 'connect-email-domain')),
-      role,
+      role: waiterRole,
       timeout: Duration.seconds(30),
       logGroup,
       description: 'Connect default email domain: waits until Amazon SES reports it verified for sending',
