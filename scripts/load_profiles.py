@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Load resolved fans into Amazon Connect Customer Profiles.
 
   python3 scripts/load_profiles.py --sport cricket --recipient you@example.com

@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Turn matched source records into Customer Profiles objects. Standard library only.
 
 Shared by scripts/load_profiles.py (developer shortcut) and the event-driven pipeline Lambda

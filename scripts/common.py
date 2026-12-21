@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Shared helpers for the Unified Fan Experience scripts. Standard library only, so tests run without boto3."""
 
 from __future__ import annotations

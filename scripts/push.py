@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Run a sport's push journey through the push lane in dry-run mode.
 
   python3 scripts/push.py cricket --recipient you@example.com --require-predictive

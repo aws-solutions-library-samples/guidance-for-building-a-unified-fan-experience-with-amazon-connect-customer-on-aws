@@ -1,3 +1,5 @@
+// Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+// SPDX-License-Identifier: MIT-0
 'use strict';
 
 // The scene app: one sport at a time, one scene at a time, each lit by the console's own AWS calls.

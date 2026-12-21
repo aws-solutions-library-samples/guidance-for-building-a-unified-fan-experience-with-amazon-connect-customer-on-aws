@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Generate synthetic fan data for one or more sport packs.
 
 Fictional people only. Standard library only, Python 3.9+. Seeded, so the same command

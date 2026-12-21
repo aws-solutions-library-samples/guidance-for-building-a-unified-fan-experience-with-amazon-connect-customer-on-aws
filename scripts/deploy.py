@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Deploy Fan360, bootstrapping Predictive Insights in the required order.
 
 Choose sport packs with FAN360_SPORTS (or --sports): a new deployment gets every pack unless you choose,

@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Scripts use the README's Region and survive a brief network drop during a long wait."""
 
 import os

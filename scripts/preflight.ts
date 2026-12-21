@@ -1,3 +1,5 @@
+// Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+// SPDX-License-Identifier: MIT-0
 /**
  * Checks the target account before a deploy, so a clone-and-run fails fast with a fix
  * rather than half-way through CloudFormation. Read-only.

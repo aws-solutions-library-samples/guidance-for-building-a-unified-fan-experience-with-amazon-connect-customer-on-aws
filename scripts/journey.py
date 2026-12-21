@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Inspect or explicitly activate a sport's scheduled or event-triggered email journey.
 
 Dry-run is the default and cannot send or ingest an event:

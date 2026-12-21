@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """The identity contract (config/identity.json) for the Python scripts. Standard library only.
 
 One place that knows the identity columns and how each value is standardised before AWS Entity

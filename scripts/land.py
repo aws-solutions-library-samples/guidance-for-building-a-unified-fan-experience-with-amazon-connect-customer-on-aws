@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Land a sport's source data in the raw zone through every ingest path, the way each system would.
 
   python3 scripts/land.py --sport cricket --wait

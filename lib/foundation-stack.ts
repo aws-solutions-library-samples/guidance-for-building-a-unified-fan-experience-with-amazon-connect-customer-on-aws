@@ -1,3 +1,5 @@
+// Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+// SPDX-License-Identifier: MIT-0
 import { CfnOutput, Duration, RemovalPolicy, Stack, StackProps } from 'aws-cdk-lib';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import * as kms from 'aws-cdk-lib/aws-kms';
@@ -58,6 +60,12 @@ export class FoundationStack extends Stack {
         },
       },
     }));
+    (this.key.node.defaultChild as kms.CfnKey).addMetadata('cfn_nag', {
+      rules_to_suppress: [{
+        id: 'F76',
+        reason: 'AllowOutboundCampaignsServiceLinkedRole uses a * principal limited by kms:CallerAccount and an aws:PrincipalArn pattern for the outbound campaigns service-linked role, whose name has a random suffix and cannot be named directly.',
+      }],
+    });
     this.key.addToResourcePolicy(new iam.PolicyStatement({
       sid: 'AllowCustomerProfilesService',
       principals: [new iam.ServicePrincipal('profile.amazonaws.com')],

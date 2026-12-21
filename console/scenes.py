@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Scenes for the demo console, generated from the sport packs in sports/<sport>.json.
 
 Every pack gets the same scenes, so adding a sport needs no console code:

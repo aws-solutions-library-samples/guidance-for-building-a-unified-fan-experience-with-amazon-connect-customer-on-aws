@@ -1,3 +1,5 @@
+// Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+// SPDX-License-Identifier: MIT-0
 import { CfnOutput, Duration, Stack, StackProps } from 'aws-cdk-lib';
 import * as entityresolution from 'aws-cdk-lib/aws-entityresolution';
 import * as glue from 'aws-cdk-lib/aws-glue';

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Bring your own fan exports into the Guidance, for one sport pack.
 
   python3 scripts/import.py --mapping my-data/mapping.json --check          # validate, write nothing

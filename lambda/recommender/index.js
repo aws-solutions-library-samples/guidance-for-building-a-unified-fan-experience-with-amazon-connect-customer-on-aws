@@ -1,3 +1,5 @@
+// Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+// SPDX-License-Identifier: MIT-0
 'use strict';
 
 // Creates the Customer Profiles Predictive Insights recommender and returns at once.

@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 # One-click deployment for automated Guidance validation.
 #
 # Runs without input on AWS CodeBuild (Linux container, aws/codebuild/amazonlinux-x86_64-standard:5.0).

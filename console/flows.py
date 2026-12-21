@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """The live map behind each scene: the real AWS resources a scene touches, as a small DAG.
 
 A flow lays nodes out on lanes (rows) and columns. A node lights when a call the console made

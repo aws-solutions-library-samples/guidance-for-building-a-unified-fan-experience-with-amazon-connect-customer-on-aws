@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Every sport pack's journeys reach exactly one demo fan, and real audiences are not empty.
 
 Runs offline: the generator's truth file stands in for Entity Resolution output, then the

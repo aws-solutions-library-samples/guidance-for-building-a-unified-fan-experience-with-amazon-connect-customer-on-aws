@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Map a source system's raw data onto the data contract. Standard library only.
 
 Used by the Transform step of the ingest path (lambda/fan-pipeline, handler transform) and, in

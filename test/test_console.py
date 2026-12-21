@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Safety tests for the demo console. Standard library only; no AWS calls."""
 
 import http.client

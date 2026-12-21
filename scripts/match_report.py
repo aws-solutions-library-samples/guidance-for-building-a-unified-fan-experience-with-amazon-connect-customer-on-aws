@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """How well did matching work? A report you can read without a truth file.
 
   python3 scripts/match_report.py --sport cricket --data imported-data

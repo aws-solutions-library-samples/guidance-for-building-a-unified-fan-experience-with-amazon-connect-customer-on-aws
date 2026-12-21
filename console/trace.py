@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Turns every AWS call the console makes into a trace event, without recording any data.
 
 The console creates its boto3 clients through a TracedSession. Each client gets two botocore

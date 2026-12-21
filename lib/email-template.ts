@@ -1,3 +1,5 @@
+// Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+// SPDX-License-Identifier: MIT-0
 import { EmailContent, SportPack } from './sports';
 
 /** Escape text for an HTML email body. Sport packs are config a deployer edits, so their text is data, never markup. */

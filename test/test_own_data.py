@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """The own-data path: the identity contract, the importer, the match report and dates of birth.
 
 Standard library only; no AWS calls.

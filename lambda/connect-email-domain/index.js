@@ -1,3 +1,5 @@
+// Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+// SPDX-License-Identifier: MIT-0
 'use strict';
 
 // Gives a Connect instance its default email domain, <alias>.email.connect.aws, the way the

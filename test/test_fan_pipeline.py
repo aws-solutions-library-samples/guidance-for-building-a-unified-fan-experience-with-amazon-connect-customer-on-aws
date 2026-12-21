@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """The pipeline handlers against an in-memory S3 and Customer Profiles. No AWS calls."""
 import csv
 import io

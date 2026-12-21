@@ -1,3 +1,5 @@
+// Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+// SPDX-License-Identifier: MIT-0
 'use strict';
 
 // The demo fan's phone, beside the map. Three faces: a lock screen where a push drops in, a mail

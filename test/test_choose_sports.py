@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Choosing sport packs: one sport, adding more later, and refusing a silent removal."""
 
 import os

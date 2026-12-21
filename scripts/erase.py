@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Erase one fan everywhere the Guidance holds them (the right to erasure).
 
   python3 scripts/erase.py --sport cricket --email someone@example.com

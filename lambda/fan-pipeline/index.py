@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Event-driven fan pipeline: one Python package, four handlers, called only by Step Functions.
 
   transform map one source system's raw data onto the data contract and deliver it to the pipeline

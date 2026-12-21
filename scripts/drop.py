@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Deliver a sport's source exports to the fan pipeline, one source system at a time.
 
   python3 scripts/drop.py --sport cricket                      # every system, generated data

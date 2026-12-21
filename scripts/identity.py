@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Resolve fan identities for a sport pack and score the result.
 
   python3 scripts/identity.py --sport cricket            # upload, run, download, score

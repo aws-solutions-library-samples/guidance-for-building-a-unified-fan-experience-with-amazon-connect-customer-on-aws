@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Measure push lane throughput against your Customer Profiles domain. Never sends.
 
 Deploy the opt-in load test stack first (it has no push permission):

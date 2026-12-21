@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Guards for findings a code scan raised once, so they cannot come back unnoticed."""
 
 import ast

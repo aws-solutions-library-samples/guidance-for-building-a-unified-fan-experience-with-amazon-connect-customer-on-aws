@@ -1,3 +1,5 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """AWS access for the console: always through the scoped console operator role.
 
 The deployer's own credentials (from the environment or AWS_PROFILE) are used for exactly

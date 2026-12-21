@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """The Unified Fan Experience demo console: a local, loopback-only web page.
 
   python3 -m console --recipient you@example.com          # http://127.0.0.1:8360

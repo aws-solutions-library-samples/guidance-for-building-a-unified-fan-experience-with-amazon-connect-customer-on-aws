@@ -1,3 +1,5 @@
+// Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+// SPDX-License-Identifier: MIT-0
 'use strict';
 
 // Turns on Amazon Connect outbound campaigns (V2) for an instance and wires it to the

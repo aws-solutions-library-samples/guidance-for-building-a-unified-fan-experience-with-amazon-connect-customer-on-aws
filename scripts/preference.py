@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
 """Send one preference change through the real-time path, the way a preference centre would.
 
   python3 scripts/preference.py --sport cricket --email fan@example.com --channel email --state opted_out
