@@ -1,0 +1,14 @@
+# Keep dependencies current. Updates arrive as pull requests for review.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      aws-cdk:
+        patterns: ["aws-cdk", "aws-cdk-lib", "constructs", "cdk-nag"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

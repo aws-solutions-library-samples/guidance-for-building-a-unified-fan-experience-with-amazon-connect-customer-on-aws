@@ -516,6 +516,22 @@ when you no longer need it.
 | `Fan360Engagement` waits a long time at `EmailDomainAssociation` on a new account | The stack waits, up to two hours, for Amazon SES to verify the Connect email domain (`<alias>.email.connect.aws`), because Connect refuses the sender address until then. If it times out, wait for the "DKIM setup SUCCESS" email and run `npm run deploy` again. |
 | A deployment fails with file or lock errors in `node_modules` or `cdk.out` | The repository is in a folder that a sync client (OneDrive, Dropbox) is backing up. Clone it to an unsynced folder. |
 
+**Where the sample data comes from**
+
+All data in this repository is fictional. No customer, fan or third-party data is included.
+
+- **`sports/*.json`:** each sport pack's clubs, venues, suburbs, fixtures, merchandise, membership tiers and
+  journeys were written by hand for this Guidance. Every name is invented, and each pack states that its
+  clubs, venues, suburbs and people are fictional.
+- **`generated-data/`** (not committed): `data-generator/generate.py` creates the fans when you run
+  `npm run data`. It uses only the Python standard library with a fixed random seed, so it produces the same
+  files every time. Names come from short, self-written lists. Email addresses use the reserved
+  `example.com`, `example.net` and `example.org` domains, and phone numbers use the 555-0100 to 555-0199
+  range reserved for fictional use.
+- **`examples/own-data/exports/`:** a small, hand-written example of what three source systems' exports might
+  look like, with each system's own column names and formats. It follows the same rules: invented names,
+  reserved email domains and 555-01xx phone numbers.
+
 **Additional considerations**
 
 - This Guidance creates an Amazon Connect instance and a customer managed AWS KMS key, which are billed
