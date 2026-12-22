@@ -15,7 +15,7 @@ set -euo pipefail
 # ---------------------------------------------------------------- parameters
 export AWS_REGION="us-east-1"
 export AWS_DEFAULT_REGION="${AWS_REGION}"
-REPO_URL="https://github.com/aws-solutions-library-samples/guidance-for-building-a-unified-fan-experience-with-amazon-connect-customer-profiles.git"
+REPO_URL="https://github.com/aws-solutions-library-samples/guidance-for-building-a-unified-fan-experience-with-amazon-connect-customer-on-aws.git"
 REPO_DIR="guidance-unified-fan-experience"
 # Demo fans are labelled with plus-addressed variants of this address. The script never sends email
 # or push (campaigns stay dormant and every check is a dry run), so a reserved placeholder is enough.

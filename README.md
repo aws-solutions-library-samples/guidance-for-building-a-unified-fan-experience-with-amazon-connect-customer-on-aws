@@ -195,8 +195,8 @@ deployment runs in two stages. `npm run deploy` detects which stage it is in.
 
 1. Clone the repository and install dependencies.
    ```bash
-   git clone https://github.com/aws-solutions-library-samples/guidance-for-building-a-unified-fan-experience-with-amazon-connect-customer-profiles.git
-   cd guidance-for-building-a-unified-fan-experience-with-amazon-connect-customer-profiles
+   git clone https://github.com/aws-solutions-library-samples/guidance-for-building-a-unified-fan-experience-with-amazon-connect-customer-on-aws.git
+   cd guidance-for-building-a-unified-fan-experience-with-amazon-connect-customer-on-aws
    npm ci
    export AWS_REGION=us-east-1
    ```
@@ -543,7 +543,7 @@ All data in this repository is fictional. No customer, fan or third-party data i
   [SECURITY.md](SECURITY.md) to report a security issue.
 
 For any feedback, questions, or suggestions, please use the
-[issues tab](https://github.com/aws-solutions-library-samples/guidance-for-building-a-unified-fan-experience-with-amazon-connect-customer-profiles/issues)
+[issues tab](https://github.com/aws-solutions-library-samples/guidance-for-building-a-unified-fan-experience-with-amazon-connect-customer-on-aws/issues)
 under this repo.
 
 ## Revisions
