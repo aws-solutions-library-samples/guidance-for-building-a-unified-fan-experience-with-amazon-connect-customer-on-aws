@@ -1,6 +1,6 @@
 # Threat model
 
-Guidance for Building a Unified Fan Experience with Amazon Connect Customer Profiles and Entity Resolution.
+Guidance for Building a Unified Fan Experience with Amazon Connect Customer on AWS.
 
 Scope: the three stacks in this repository (`Fan360Foundation`, `Fan360Identity`, `Fan360Engagement`),
 the deployer scripts in `scripts/` and the local demo console in `console/`, as deployed by `npm run deploy`

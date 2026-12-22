@@ -1,8 +1,8 @@
-# Guidance for Building a Unified Fan Experience with Amazon Connect Customer Profiles and Entity Resolution
+# Guidance for Building a Unified Fan Experience with Amazon Connect Customer on AWS
 
 ## Implementation guide
 
-This implementation guide details how to deploy and adapt Guidance for Building a Unified Fan Experience with Amazon Connect Customer Profiles and Entity Resolution. Sports organizations hold fan data in separate ticketing, membership, retail and app systems, which makes it hard to target fans and to show that each fan's latest channel preference was honored. This Guidance lands every source system's data in Amazon Simple Storage Service (Amazon S3) and resolves one identity per fan in an event-driven pipeline. It builds a Fan 360 profile in Amazon Connect Customer Profiles, then runs the same three preference-aware journeys for cricket, rugby and soccer. Teams can start from a working pattern and adapt it to their use case through configuration changes with the same infrastructure baseline.
+This implementation guide details how to deploy and adapt Guidance for Building a Unified Fan Experience with Amazon Connect Customer on AWS. Sports organizations hold fan data in separate ticketing, membership, retail and app systems, which makes it hard to target fans and to show that each fan's latest channel preference was honored. This Guidance lands every source system's data in Amazon Simple Storage Service (Amazon S3) and resolves one identity per fan in an event-driven pipeline. It builds a Fan 360 profile in Amazon Connect Customer Profiles, then runs the same three preference-aware journeys for cricket, rugby and soccer. Teams can start from a working pattern and adapt it to their use case through configuration changes with the same infrastructure baseline.
 
 ## Guidance overview
 

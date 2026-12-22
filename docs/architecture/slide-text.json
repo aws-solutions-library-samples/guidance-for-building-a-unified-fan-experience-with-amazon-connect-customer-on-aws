@@ -1,5 +1,5 @@
 {
-  "title": "Guidance for Building a Unified Fan Experience with Amazon Connect Customer",
+  "title": "Guidance for Building a Unified Fan Experience with Amazon Connect Customer on AWS",
   "description": "This architecture shows how sports organizations resolve one identity per fan, build a Fan 360 in Customer Profiles, and run preference-aware email and app push journeys with Amazon Connect Customer.",
   "links": {
     "Amazon Data Firehose": "https://aws.amazon.com/firehose/",

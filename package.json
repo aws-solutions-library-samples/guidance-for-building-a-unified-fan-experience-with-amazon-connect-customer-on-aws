@@ -2,7 +2,7 @@
   "name": "guidance-for-building-a-unified-fan-experience-with-amazon-connect-customer-on-aws",
   "version": "0.1.0",
   "private": true,
-  "description": "Guidance for Building a Unified Fan Experience with Amazon Connect Customer Profiles and Entity Resolution",
+  "description": "Guidance for Building a Unified Fan Experience with Amazon Connect Customer on AWS",
   "license": "MIT-0",
   "engines": {
     "node": ">=22 <25"

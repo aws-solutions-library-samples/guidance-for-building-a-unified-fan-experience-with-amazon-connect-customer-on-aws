@@ -1,6 +1,6 @@
 # Well-Architected considerations
 
-Guidance for Building a Unified Fan Experience with Amazon Connect Customer Profiles and Entity Resolution. Contributors: Mike Garbuz,
+Guidance for Building a Unified Fan Experience with Amazon Connect Customer on AWS. Contributors: Mike Garbuz,
 Lindy Anderson.
 
 The [AWS Well-Architected Framework](https://aws.amazon.com/architecture/well-architected/) helps you

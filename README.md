@@ -1,4 +1,4 @@
-# Guidance for Building a Unified Fan Experience with Amazon Connect Customer Profiles and Entity Resolution
+# Guidance for Building a Unified Fan Experience with Amazon Connect Customer on AWS
 
 ## Table of Contents
 
