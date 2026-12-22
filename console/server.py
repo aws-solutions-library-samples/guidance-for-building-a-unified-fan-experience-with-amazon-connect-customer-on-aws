@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import mimetypes
 import os
 import re
 import secrets
@@ -42,7 +41,29 @@ from .trace import Tracer  # noqa: E402
 LOOPBACK = "127.0.0.1"
 DEFAULT_PORT = 8360
 WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web")
-STATIC = re.compile(r"^/(?:index\.html|app\.js|pitch\.js|device\.js|styles\.css|icons/[a-z0-9-]+\.(?:svg|png))$")
+CONTENT_TYPES = {
+    ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
+    ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml; charset=utf-8", ".png": "image/png",
+}
+
+
+def static_files() -> dict[str, tuple[str, str]]:
+    """Map each URL path the console serves to its file and content type, fixed at startup.
+
+    Requests are looked up in this table, so no part of a request path reaches open() or a header.
+    """
+    files = {}
+    names = ["index.html", "app.js", "pitch.js", "device.js", "styles.css"]
+    icons = os.path.join(WEB, "icons")
+    names += [f"icons/{n}" for n in sorted(os.listdir(icons)) if re.fullmatch(r"[a-z0-9-]+\.(?:svg|png)", n)]
+    for name in names:
+        file = os.path.join(WEB, name)
+        if os.path.isfile(file):
+            files[f"/{name}"] = (file, CONTENT_TYPES[os.path.splitext(name)[1]])
+    return files
+
+
+STATIC = static_files()
 
 
 def require_loopback(host: str) -> str:
@@ -191,13 +212,11 @@ def handler_for(console: Console, port: int) -> type[BaseHTTPRequestHandler]:
                 if match:
                     seq = int(match.group(1))
                 return self._json(200, {**console.state, "events": console.tracer.since(seq)})
-            if STATIC.fullmatch(path):
-                file = os.path.join(WEB, path.lstrip("/"))
+            entry = STATIC.get(path)
+            if entry:
+                file, ctype = entry
                 with open(file, "rb") as handle:
                     body = handle.read()
-                ctype = mimetypes.guess_type(file)[0] or "application/octet-stream"
-                if ctype.startswith("text/") or ctype.endswith(("javascript", "svg+xml")):
-                    ctype += "; charset=utf-8"
                 return self._send(200, body, ctype)
             self._json(404, {"error": "not found"})
 

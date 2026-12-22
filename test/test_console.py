@@ -279,3 +279,16 @@ class LaneParityTest(unittest.TestCase):
         js = open(os.path.join(ROOT, "console", "web", "app.js"), encoding="utf-8").read()
         browser = re.findall(r"\{ id: '([a-z]+)', label:", re.search(r"^const LANES = \[(.*)\];$", js, re.M).group(1))
         self.assertEqual(browser, [lane for lane, _ in flows.LANES])
+
+
+class StaticFilesTest(unittest.TestCase):
+    """The console serves only the files it lists at startup."""
+
+    def test_only_listed_files_are_served(self):
+        from console import server
+        self.assertIn("/index.html", server.STATIC)
+        for path in ["/../server.py", "/icons/../../server.py", "/%2e%2e/server.py", "/web/index.html", "/server.py"]:
+            self.assertNotIn(path, server.STATIC)
+        for file, ctype in server.STATIC.values():
+            self.assertTrue(os.path.realpath(file).startswith(os.path.realpath(server.WEB) + os.sep))
+            self.assertIn(ctype, server.CONTENT_TYPES.values())

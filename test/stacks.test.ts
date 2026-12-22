@@ -80,10 +80,18 @@ test('nothing is reachable from the internet', () => {
   }
 });
 
+/** The service principals a role trust policy names, read from its statements rather than its text. */
+function trustedServices(doc: { Statement?: { Principal?: { Service?: string | string[] } }[] }): string[] {
+  return (doc.Statement ?? []).flatMap((st) => {
+    const service = st.Principal?.Service;
+    return service === undefined ? [] : Array.isArray(service) ? service : [service];
+  });
+}
+
 test('no Lambda function can invoke Lambda functions', () => {
   for (const t of templates) {
     const lambdaRoles = new Set(Object.entries(t.findResources('AWS::IAM::Role'))
-      .filter(([, role]) => JSON.stringify(role.Properties.AssumeRolePolicyDocument).includes('lambda.amazonaws.com'))
+      .filter(([, role]) => trustedServices(role.Properties.AssumeRolePolicyDocument).includes('lambda.amazonaws.com'))
       .map(([id]) => id));
     for (const [id, policy] of Object.entries(t.findResources('AWS::IAM::Policy'))) {
       if (/Providerframework/.test(id)) continue; // CDK Provider wrapper invokes its dedicated handler only.
