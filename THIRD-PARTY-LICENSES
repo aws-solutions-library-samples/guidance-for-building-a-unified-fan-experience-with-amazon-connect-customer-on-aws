@@ -10,12 +10,12 @@ npm dependencies (package.json, versions pinned in package-lock.json)
 | Package | Version | Licence | Use |
 |---|---|---|---|
 | aws-cdk-lib | 2.279.0 | Apache-2.0 | CDK constructs (runtime) |
-| constructs | 10.7.0 | Apache-2.0 | CDK construct model (runtime) |
-| cdk-nag | 3.0.2 | Apache-2.0 | AWS Solutions checks in tests |
+| constructs | 10.8.1 | Apache-2.0 | CDK construct model (runtime) |
+| cdk-nag | 3.1.0 | Apache-2.0 | AWS Solutions checks in tests |
 | aws-cdk | 2.1151.0 | Apache-2.0 | CDK CLI (development) |
-| typescript | 5.9.3 | Apache-2.0 | Compiler (development) |
-| @types/node | 24.13.3 | MIT | Type definitions (development) |
-| undici-types | 7.18.2 | MIT | Transitive type definitions of @types/node (development) |
+| typescript | 7.0.2 | Apache-2.0 | Compiler (development) |
+| @types/node | 26.6.12 | MIT | Type definitions (development) |
+| undici-types | 8.9.0 | MIT | Transitive type definitions of @types/node (development) |
 | @aws-cdk/asset-awscli-v1, @aws-cdk/asset-node-proxy-agent-v6, @aws-cdk/cloud-assembly-schema | see package-lock.json | Apache-2.0 | Transitive dependencies of aws-cdk-lib |
 
 aws-cdk-lib bundles further packages under their own licences; see its published
